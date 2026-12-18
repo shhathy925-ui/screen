@@ -147,7 +147,7 @@ public sealed class QrPairingService
         using var pngQr = new PngByteQRCode(qrData);
         return pngQr.GetGraphic(
             pixelsPerModule,
-            darkColorRgba: [11, 25, 44, 255],      // SMARTCLASS Deep Navy #0B192C
-            lightColorRgba: [255, 255, 255, 255]); // Crisp White #FFFFFF
+            darkColorRgba: new byte[] { 11, 25, 44, 255 },      // SMARTCLASS Deep Navy #0B192C
+            lightColorRgba: new byte[] { 255, 255, 255, 255 }); // Crisp White #FFFFFF
     }
 }

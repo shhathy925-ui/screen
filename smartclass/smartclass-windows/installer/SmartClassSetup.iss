@@ -42,7 +42,7 @@ english.LaunchSmartClass=Launch SMARTCLASS now
 english.UninstallSmartClass=Uninstall SMARTCLASS
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkablealone
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "firewall"; Description: "{cm:ConfigureFirewallTask}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]

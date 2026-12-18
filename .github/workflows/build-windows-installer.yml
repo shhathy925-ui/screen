@@ -3,9 +3,11 @@ name: Build SMARTCLASS Windows Installer (SMARTCLASS_Setup.exe)
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
-  tags:
-    - 'v*'
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
@@ -62,21 +64,30 @@ jobs:
             }
           }
 
-      - name: Publish Direct SMARTCLASS_Setup.exe Download (GitHub Release — No ZIP)
+      - name: Publish Direct SMARTCLASS_Setup.exe Download (GitHub Release)
         shell: pwsh
         working-directory: smartclass/smartclass-windows
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "windows-latest-installer" }
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'windows-latest-installer' }
           $title = "SMARTCLASS Windows Installer ($tag)"
-          $notes = "Self-contained 64-bit Windows 10/11 offline installer (`SMARTCLASS_Setup.exe`). Includes .NET 8 + WPF runtime, SQLite, PDFium, Arabic (RTL) & English (LTR) support, Start Menu & Desktop shortcuts, and automatic offline firewall setup. All xUnit tests and Windows silent install checks passed."
+          $notes = 'Self-contained 64-bit Windows 10/11 offline installer (SMARTCLASS_Setup.exe). Includes .NET 8 + WPF runtime, SQLite, PDFium, Arabic (RTL) & English (LTR) support, Start Menu & Desktop shortcuts, and automatic offline firewall setup. All xUnit tests and Windows silent install checks passed.'
 
-          $existing = gh release view $tag 2>$null
-          if ($LASTEXITCODE -eq 0) {
+          $prevPref = $ErrorActionPreference
+          $ErrorActionPreference = 'Continue'
+          gh release view $tag --json tagName *> $null
+          $releaseExists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = $prevPref
+
+          if ($releaseExists) {
             gh release upload $tag "dist\SMARTCLASS_Setup.exe" "dist\SMARTCLASS_Setup.exe.sha256" --clobber
           } else {
-            gh release create $tag "dist\SMARTCLASS_Setup.exe" "dist\SMARTCLASS_Setup.exe.sha256" --title $title --notes $notes
+            gh release create $tag "dist\SMARTCLASS_Setup.exe" "dist\SMARTCLASS_Setup.exe.sha256" --target $env:GITHUB_SHA --title $title --notes $notes
+          }
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Failed to publish SMARTCLASS_Setup.exe to GitHub Releases (exit code $LASTEXITCODE)."
           }
 
       - name: Upload Backup Actions Artifact
