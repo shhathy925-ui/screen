@@ -1,0 +1,6 @@
+{
+  "name": "SMARTCLASS",
+  "description": "Offline Interactive Teaching System (Windows WPF & Android Kotlin Native Applications)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

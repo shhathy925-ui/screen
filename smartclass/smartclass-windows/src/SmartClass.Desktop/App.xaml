@@ -1,0 +1,39 @@
+<Application x:Class="SmartClass.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:SmartClass.Desktop.Converters"
+             xmlns:viewModels="clr-namespace:SmartClass.Desktop.ViewModels"
+             xmlns:views="clr-namespace:SmartClass.Desktop.Views">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+                <ResourceDictionary Source="Themes/SharedStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Value Converters -->
+            <converters:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <converters:InverseBoolToVisibilityConverter x:Key="InvBoolToVis" />
+            <converters:StringNotEmptyToVisibilityConverter x:Key="StringToVis" />
+            <converters:NullToVisibilityConverter x:Key="NullToVis" />
+            <converters:InverseNullToVisibilityConverter x:Key="InvNullToVis" />
+            <converters:ActiveStateTagConverter x:Key="ActiveTag" />
+            <converters:HexColorToBrushConverter x:Key="HexToBrush" />
+            <converters:SelectedColorBorderThicknessConverter x:Key="SelectedColorBorder" />
+
+            <!-- ViewModel -> View DataTemplates -->
+            <DataTemplate DataType="{x:Type viewModels:WhiteboardViewModel}">
+                <views:WhiteboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:LibraryViewModel}">
+                <views:LibraryView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:PairingViewModel}">
+                <views:PairingView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}">
+                <views:SettingsView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

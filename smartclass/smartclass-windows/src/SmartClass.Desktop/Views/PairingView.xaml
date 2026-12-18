@@ -1,0 +1,174 @@
+<UserControl x:Class="SmartClass.Desktop.Views.PairingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="{Binding Loc.CurrentFlowDirection}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel MaxWidth="1120">
+            <!-- Header -->
+            <TextBlock Text="{Binding Loc[Pairing.Title]}"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="{Binding Loc[Pairing.Subtitle]}"
+                       FontSize="13.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,20" />
+
+            <!-- Error Banner -->
+            <Border Background="#33EF4444"
+                    BorderBrush="{DynamicResource DangerBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,10"
+                    Margin="0,0,0,18"
+                    Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVis}}">
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Pairing Grid -->
+            <Grid Margin="0,0,0,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="340" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- QR Code Card -->
+                <Border Grid.Column="0" Style="{StaticResource SmartCardStyle}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Border Background="White"
+                                CornerRadius="12"
+                                Padding="14"
+                                Width="250"
+                                Height="250"
+                                Margin="0,0,0,14">
+                            <Grid>
+                                <Image Source="{Binding QrCodeImage}"
+                                       Stretch="Uniform"
+                                       Visibility="{Binding QrCodeImage, Converter={StaticResource NullToVis}}" />
+                                <TextBlock Text="{Binding Loc[Pairing.ServerStoppedHint]}"
+                                           Foreground="#334155"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Padding="10"
+                                           Visibility="{Binding QrCodeImage, Converter={StaticResource InvNullToVis}}" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="{Binding Loc[Pairing.QrHint]}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="12.5"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Local Server Controls & Connected Client Card -->
+                <Border Grid.Column="2" Style="{StaticResource SmartCardStyle}">
+                    <StackPanel>
+                        <!-- Action Buttons -->
+                        <WrapPanel Margin="0,0,0,18">
+                            <Button Style="{StaticResource PrimaryButtonStyle}"
+                                    Content="{Binding Loc[Pairing.StartServer]}"
+                                    Command="{Binding StartServerCommand}"
+                                    Visibility="{Binding IsServerRunning, Converter={StaticResource InvBoolToVis}}"
+                                    Margin="0,0,10,8" />
+                            <Button Style="{StaticResource DangerButtonStyle}"
+                                    Content="{Binding Loc[Pairing.StopServer]}"
+                                    Command="{Binding StopServerCommand}"
+                                    Visibility="{Binding IsServerRunning, Converter={StaticResource BoolToVis}}"
+                                    Margin="0,0,10,8" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{Binding Loc[Pairing.RegeneratePin]}"
+                                    Command="{Binding RegeneratePinCommand}"
+                                    Margin="0,0,10,8" />
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Content="{Binding Loc[Pairing.DisconnectClient]}"
+                                    Command="{Binding DisconnectClientCommand}"
+                                    Visibility="{Binding ConnectedClient, Converter={StaticResource NullToVis}}"
+                                    Margin="0,0,10,8" />
+                        </WrapPanel>
+
+                        <!-- Network Details -->
+                        <Grid Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30" />
+                                <RowDefinition Height="30" />
+                                <RowDefinition Height="30" />
+                                <RowDefinition Height="30" />
+                                <RowDefinition Height="36" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Loc[Pairing.StatusLabel]}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding ConnectionStateDisplay}" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Loc[Pairing.BoardIpLabel]}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding BoardIp}" FlowDirection="LeftToRight" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Loc[Pairing.WsPortLabel]}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding WsPort}" FlowDirection="LeftToRight" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding Loc[Pairing.HttpPortLabel]}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding HttpPort}" FlowDirection="LeftToRight" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{Binding Loc[Pairing.SessionPinLabel]}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding SessionPin}" FlowDirection="LeftToRight" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Connected Tablet Summary -->
+                        <Border Background="{DynamicResource BgSecondaryBrush}"
+                                BorderBrush="{DynamicResource BorderBrushTheme}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="14">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Loc[Pairing.ConnectedDeviceTitle]}"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,6" />
+                                <TextBlock Text="{Binding Loc[Pairing.NoConnectedDevice]}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Visibility="{Binding ConnectedClient, Converter={StaticResource InvNullToVis}}" />
+                                <StackPanel Visibility="{Binding ConnectedClient, Converter={StaticResource NullToVis}}">
+                                    <TextBlock Text="{Binding ConnectedClient.DeviceName}"
+                                               FontSize="16"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource SuccessBrush}" />
+                                    <TextBlock Text="{Binding ConnectedClient.RemoteIpAddress}"
+                                               FlowDirection="LeftToRight"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               Margin="0,2,0,2" />
+                                    <TextBlock Text="{Binding LatencyDisplay}"
+                                               Foreground="{DynamicResource AccentBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Phase 5 WebRTC Receiver Transparency Card (No Fake Video / No Simulated Stream) -->
+            <Border Style="{StaticResource SmartCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Pairing.ScreenShareSectionTitle]}"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding Loc[Pairing.ScreenShareNotImplemented]}"
+                               Foreground="{DynamicResource WarningBrush}"
+                               TextWrapping="Wrap"
+                               FontSize="13.5" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

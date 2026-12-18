@@ -1,0 +1,74 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1A0F6B4C-1000-4E31-9B12-100000000001}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1A0F6B4C-1000-4E31-9B12-100000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Core", "src\SmartClass.Core\SmartClass.Core.csproj", "{2B1A8D11-2001-4C10-A101-200000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Storage", "src\SmartClass.Storage\SmartClass.Storage.csproj", "{2B1A8D11-2002-4C10-A101-200000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Pdf", "src\SmartClass.Pdf\SmartClass.Pdf.csproj", "{2B1A8D11-2003-4C10-A101-200000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Networking", "src\SmartClass.Networking\SmartClass.Networking.csproj", "{2B1A8D11-2004-4C10-A101-200000000004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Desktop", "src\SmartClass.Desktop\SmartClass.Desktop.csproj", "{2B1A8D11-2005-4C10-A101-200000000005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Core.Tests", "tests\SmartClass.Core.Tests\SmartClass.Core.Tests.csproj", "{3C2B9E22-3001-4D20-B202-300000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Storage.Tests", "tests\SmartClass.Storage.Tests\SmartClass.Storage.Tests.csproj", "{3C2B9E22-3002-4D20-B202-300000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartClass.Networking.Tests", "tests\SmartClass.Networking.Tests\SmartClass.Networking.Tests.csproj", "{3C2B9E22-3003-4D20-B202-300000000003}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2B1A8D11-2001-4C10-A101-200000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1A8D11-2001-4C10-A101-200000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1A8D11-2001-4C10-A101-200000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1A8D11-2001-4C10-A101-200000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B1A8D11-2002-4C10-A101-200000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1A8D11-2002-4C10-A101-200000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1A8D11-2002-4C10-A101-200000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1A8D11-2002-4C10-A101-200000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B1A8D11-2003-4C10-A101-200000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1A8D11-2003-4C10-A101-200000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1A8D11-2003-4C10-A101-200000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1A8D11-2003-4C10-A101-200000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B1A8D11-2004-4C10-A101-200000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1A8D11-2004-4C10-A101-200000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1A8D11-2004-4C10-A101-200000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1A8D11-2004-4C10-A101-200000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B1A8D11-2005-4C10-A101-200000000005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1A8D11-2005-4C10-A101-200000000005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1A8D11-2005-4C10-A101-200000000005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1A8D11-2005-4C10-A101-200000000005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C2B9E22-3001-4D20-B202-300000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C2B9E22-3001-4D20-B202-300000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C2B9E22-3001-4D20-B202-300000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C2B9E22-3001-4D20-B202-300000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C2B9E22-3002-4D20-B202-300000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C2B9E22-3002-4D20-B202-300000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C2B9E22-3002-4D20-B202-300000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C2B9E22-3002-4D20-B202-300000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C2B9E22-3003-4D20-B202-300000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C2B9E22-3003-4D20-B202-300000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C2B9E22-3003-4D20-B202-300000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C2B9E22-3003-4D20-B202-300000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{2B1A8D11-2001-4C10-A101-200000000001} = {1A0F6B4C-1000-4E31-9B12-100000000001}
+		{2B1A8D11-2002-4C10-A101-200000000002} = {1A0F6B4C-1000-4E31-9B12-100000000001}
+		{2B1A8D11-2003-4C10-A101-200000000003} = {1A0F6B4C-1000-4E31-9B12-100000000001}
+		{2B1A8D11-2004-4C10-A101-200000000004} = {1A0F6B4C-1000-4E31-9B12-100000000001}
+		{2B1A8D11-2005-4C10-A101-200000000005} = {1A0F6B4C-1000-4E31-9B12-100000000001}
+		{3C2B9E22-3001-4D20-B202-300000000001} = {1A0F6B4C-1000-4E31-9B12-100000000002}
+		{3C2B9E22-3002-4D20-B202-300000000002} = {1A0F6B4C-1000-4E31-9B12-100000000002}
+		{3C2B9E22-3003-4D20-B202-300000000003} = {1A0F6B4C-1000-4E31-9B12-100000000002}
+	EndGlobalSection
+EndGlobal

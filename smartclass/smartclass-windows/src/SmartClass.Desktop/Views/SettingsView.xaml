@@ -1,0 +1,108 @@
+<UserControl x:Class="SmartClass.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="{Binding Loc.CurrentFlowDirection}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel MaxWidth="820">
+            <TextBlock Text="{Binding Loc[Settings.Title]}"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="{Binding Loc[Settings.Subtitle]}"
+                       FontSize="13.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,22" />
+
+            <!-- Language & Theme Card -->
+            <Border Style="{StaticResource SmartCardStyle}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Settings.LanguageLabel]}"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <RadioButton GroupName="LangGroup"
+                                     IsChecked="{Binding IsArabicSelected}"
+                                     Content="{Binding Loc[Settings.LanguageArabic]}"
+                                     Foreground="{DynamicResource TextPrimaryBrush}"
+                                     Margin="0,0,24,0" />
+                        <RadioButton GroupName="LangGroup"
+                                     IsChecked="{Binding IsEnglishSelected}"
+                                     Content="{Binding Loc[Settings.LanguageEnglish]}"
+                                     Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding Loc[Settings.ThemeLabel]}"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,10" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton GroupName="ThemeGroup"
+                                     IsChecked="{Binding IsDarkThemeSelected}"
+                                     Content="{Binding Loc[Settings.ThemeDark]}"
+                                     Foreground="{DynamicResource TextPrimaryBrush}"
+                                     Margin="0,0,24,0" />
+                        <RadioButton GroupName="ThemeGroup"
+                                     IsChecked="{Binding IsLightThemeSelected}"
+                                     Content="{Binding Loc[Settings.ThemeLight]}"
+                                     Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Local Network & Smartboard Identity Card -->
+            <Border Style="{StaticResource SmartCardStyle}" Margin="0,0,0,18">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Settings.BoardNameLabel]}"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,6" />
+                    <TextBox Style="{StaticResource SmartTextBoxStyle}"
+                             Text="{Binding BoardName, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,14" />
+
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Loc[Settings.SignalingPortLabel]}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <TextBox Style="{StaticResource SmartTextBoxStyle}" FlowDirection="LeftToRight" Text="{Binding SignalingPortText, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{Binding Loc[Settings.HttpPortLabel]}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <TextBox Style="{StaticResource SmartTextBoxStyle}" FlowDirection="LeftToRight" Text="{Binding HttpFilePortText, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="{Binding Loc[Settings.DiscoveryPortLabel]}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <TextBox Style="{StaticResource SmartTextBoxStyle}" FlowDirection="LeftToRight" Text="{Binding DiscoveryPortText, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <CheckBox IsChecked="{Binding AutoStartLocalServer}"
+                              Content="{Binding Loc[Settings.AutoStartServerLabel]}"
+                              Foreground="{DynamicResource TextPrimaryBrush}"
+                              Margin="0,4,0,18" />
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource PrimaryButtonStyle}"
+                                Content="{Binding Loc[Settings.SaveButton]}"
+                                Command="{Binding SaveSettingsCommand}" />
+                        <TextBlock Text="{Binding FeedbackMessage}"
+                                   Foreground="{DynamicResource SuccessBrush}"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0,0,0"
+                                   Visibility="{Binding FeedbackMessage, Converter={StaticResource StringToVis}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

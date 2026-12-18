@@ -1,0 +1,141 @@
+<UserControl x:Class="SmartClass.Desktop.Views.LibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="{Binding Loc.CurrentFlowDirection}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <StackPanel MaxWidth="1120">
+            <!-- Header -->
+            <DockPanel Margin="0,0,0,20">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding Loc[Library.Title]}"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding Loc[Library.Subtitle]}"
+                               FontSize="13.5"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Content="{Binding Loc[Library.Refresh]}"
+                        Command="{Binding RefreshCommand}"
+                        VerticalAlignment="Center" />
+            </DockPanel>
+
+            <!-- Search Input -->
+            <TextBox Style="{StaticResource SmartTextBoxStyle}"
+                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                     ToolTip="{Binding Loc[Library.SearchPlaceholder]}"
+                     Margin="0,0,0,18" />
+
+            <!-- Saved Lessons List -->
+            <Border Style="{StaticResource SmartCardStyle}" Margin="0,0,0,24">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Library.Empty]}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontSize="14"
+                               Visibility="{Binding IsLessonsEmpty, Converter={StaticResource BoolToVis}}" />
+
+                    <ItemsControl ItemsSource="{Binding Lessons}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgSecondaryBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushTheme}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="16,12"
+                                        Margin="0,0,0,10">
+                                    <DockPanel LastChildFill="False">
+                                        <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Summary.Title}"
+                                                       FontSize="16"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding Summary.Subject}"
+                                                           FontSize="12.5"
+                                                           Foreground="{DynamicResource AccentBrush}"
+                                                           Margin="0,0,12,0"
+                                                           Visibility="{Binding Summary.Subject, Converter={StaticResource StringToVis}}" />
+                                                <TextBlock Text="{Binding PagesCountDisplay}"
+                                                           FontSize="12.5"
+                                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                                           Margin="0,0,12,0" />
+                                                <TextBlock Text="{Binding UpdatedDisplay}"
+                                                           FontSize="12.5"
+                                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Style="{StaticResource PrimaryButtonStyle}"
+                                                    Content="{Binding DataContext.Loc[Library.Open], RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Command="{Binding DataContext.OpenLessonCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
+                                                    Margin="0,0,8,0" />
+                                            <Button Style="{StaticResource DangerButtonStyle}"
+                                                    Content="{Binding DataContext.Loc[Library.Delete], RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Command="{Binding DataContext.DeleteLessonCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Session History Card -->
+            <TextBlock Text="{Binding Loc[Library.SessionsTitle]}"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       Margin="0,0,0,12" />
+
+            <Border Style="{StaticResource SmartCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[Library.SessionsEmpty]}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontSize="14"
+                               Visibility="{Binding IsSessionsEmpty, Converter={StaticResource BoolToVis}}" />
+
+                    <ItemsControl ItemsSource="{Binding RecentSessions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgSecondaryBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushTheme}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="12,10"
+                                        Margin="0,0,0,8">
+                                    <DockPanel LastChildFill="False">
+                                        <StackPanel DockPanel.Dock="Left">
+                                            <TextBlock Text="{Binding Record.DeviceName}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                                            <TextBlock Text="{Binding Record.DeviceIp}"
+                                                       FlowDirection="LeftToRight"
+                                                       FontSize="12.5"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </StackPanel>
+                                        <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding Record.StartedUtc, StringFormat=yyyy-MM-dd HH:mm:ss}"
+                                                       FlowDirection="LeftToRight"
+                                                       FontSize="12.5"
+                                                       Foreground="{DynamicResource AccentBrush}" />
+                                            <TextBlock Text="{Binding EndReasonDisplay}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

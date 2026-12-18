@@ -1,0 +1,241 @@
+<UserControl x:Class="SmartClass.Desktop.Views.WhiteboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SmartClass.Desktop.Controls"
+             xmlns:models="clr-namespace:SmartClass.Core.Models;assembly=SmartClass.Core"
+             FlowDirection="{Binding Loc.CurrentFlowDirection}">
+    <DockPanel LastChildFill="True">
+        <!-- Top Lesson & File Actions Bar -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBox Style="{StaticResource SmartTextBoxStyle}"
+                             Width="240"
+                             Text="{Binding LessonTitle, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="{Binding Loc[Whiteboard.LessonTitlePlaceholder]}"
+                             Margin="0,0,8,0" />
+                    <TextBox Style="{StaticResource SmartTextBoxStyle}"
+                             Width="160"
+                             Text="{Binding LessonSubject, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="{Binding Loc[Whiteboard.SubjectPlaceholder]}" />
+                </StackPanel>
+
+                <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.NewLesson]}"
+                            Command="{Binding NewLessonCommand}"
+                            Margin="4,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.OpenPdf]}"
+                            Command="{Binding OpenPdfCommand}"
+                            Margin="4,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.InsertImage]}"
+                            Command="{Binding InsertImageCommand}"
+                            Margin="4,0" />
+                    <Button Style="{StaticResource PrimaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.SaveLesson]}"
+                            Command="{Binding SaveLessonCommand}"
+                            Margin="4,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.ExportPdf]}"
+                            Command="{Binding ExportPdfCommand}"
+                            Margin="4,0" />
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Drawing Tools, Colors & Thickness Toolbar -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource BgCardBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="0,0,0,1"
+                Padding="16,8">
+            <WrapPanel VerticalAlignment="Center">
+                <!-- Drawing Tools -->
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Pen]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Pen}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Pen}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Highlighter]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Highlighter}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Highlighter}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Eraser]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Eraser}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Eraser}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Line]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Line}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Line}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Rectangle]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Rectangle}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Rectangle}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Ellipse]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Ellipse}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Ellipse}" />
+                <Button Style="{StaticResource ToolToggleButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Tool.Arrow]}"
+                        Command="{Binding SelectToolCommand}"
+                        CommandParameter="{x:Static models:DrawingToolType.Arrow}"
+                        Tag="{Binding ActiveTool, Converter={StaticResource ActiveTag}, ConverterParameter=Arrow}" />
+
+                <Rectangle Width="1" Height="24" Fill="{DynamicResource BorderBrushTheme}" Margin="10,0" />
+
+                <!-- Color Swatches -->
+                <ItemsControl ItemsSource="{Binding ColorPalette}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding DataContext.SelectColorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"
+                                    Width="28"
+                                    Height="28"
+                                    Margin="3,0"
+                                    Cursor="Hand"
+                                    Background="{Binding Converter={StaticResource HexToBrush}}"
+                                    BorderBrush="{DynamicResource AccentBrush}">
+                                <Button.BorderThickness>
+                                    <MultiBinding Converter="{StaticResource SelectedColorBorder}">
+                                        <Binding />
+                                        <Binding Path="DataContext.ActiveColorHex" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                    </MultiBinding>
+                                </Button.BorderThickness>
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="14" />
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Rectangle Width="1" Height="24" Fill="{DynamicResource BorderBrushTheme}" Margin="10,0" />
+
+                <!-- Thickness Control -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Loc[Whiteboard.Thickness]}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <Slider Minimum="1"
+                            Maximum="24"
+                            Width="100"
+                            Value="{Binding StrokeThicknessPx}"
+                            VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Rectangle Width="1" Height="24" Fill="{DynamicResource BorderBrushTheme}" Margin="10,0" />
+
+                <!-- Undo / Redo / Clear -->
+                <Button Style="{StaticResource SecondaryButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Undo]}"
+                        Command="{Binding UndoCommand}"
+                        IsEnabled="{Binding CanUndo}"
+                        Margin="2,0" />
+                <Button Style="{StaticResource SecondaryButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.Redo]}"
+                        Command="{Binding RedoCommand}"
+                        IsEnabled="{Binding CanRedo}"
+                        Margin="2,0" />
+                <Button Style="{StaticResource SecondaryButtonStyle}"
+                        Content="{Binding Loc[Whiteboard.ClearPage]}"
+                        Command="{Binding ClearPageCommand}"
+                        Margin="2,0" />
+            </WrapPanel>
+        </Border>
+
+        <!-- Bottom Page Navigation & Status Bar -->
+        <Border DockPanel.Dock="Bottom"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="0,1,0,0"
+                Padding="16,8">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.PreviousPage]}"
+                            Command="{Binding PreviousPageCommand}"
+                            IsEnabled="{Binding CanGoPrevious}"
+                            Margin="0,0,6,0" />
+                    <TextBlock Text="{Binding PageIndicatorText}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="8,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.NextPage]}"
+                            Command="{Binding NextPageCommand}"
+                            IsEnabled="{Binding CanGoNext}"
+                            Margin="6,0,12,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.AddPage]}"
+                            Command="{Binding AddPageCommand}"
+                            Margin="4,0" />
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding Loc[Whiteboard.DeletePage]}"
+                            Command="{Binding DeleteCurrentPageCommand}"
+                            IsEnabled="{Binding CanDeletePage}"
+                            Margin="4,0" />
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Right"
+                           Text="{Binding StatusMessage}"
+                           Foreground="{DynamicResource AccentBrush}"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center"
+                           Visibility="{Binding StatusMessage, Converter={StaticResource StringToVis}}" />
+            </DockPanel>
+        </Border>
+
+        <!-- Interactive Whiteboard & PDF Annotation Canvas -->
+        <Grid Background="{DynamicResource BgPrimaryBrush}" Margin="12">
+            <Border BorderBrush="{DynamicResource BorderBrushTheme}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    ClipToBounds="True">
+                <controls:WhiteboardSurface x:Name="DrawingSurface"
+                                            CurrentPage="{Binding CurrentPage}"
+                                            History="{Binding ActiveHistory}"
+                                            ActiveTool="{Binding ActiveTool}"
+                                            ActiveColorHex="{Binding ActiveColorHex}"
+                                            StrokeThicknessPx="{Binding StrokeThicknessPx}"
+                                            RedrawVersion="{Binding RedrawVersion}"
+                                            ContentModified="DrawingSurface_ContentModified" />
+            </Border>
+
+            <!-- Busy Indicator during PDF Import/Export -->
+            <Border Background="#880B192C"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"
+                    CornerRadius="10">
+                <ProgressBar IsIndeterminate="True"
+                             Width="220"
+                             Height="8"
+                             Foreground="{DynamicResource AccentBrush}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

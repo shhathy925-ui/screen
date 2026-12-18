@@ -1,0 +1,121 @@
+<Window x:Class="SmartClass.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="clr-namespace:SmartClass.Desktop.ViewModels"
+        Style="{StaticResource SmartClassWindowStyle}"
+        Title="{Binding Loc[App.WindowTitle]}"
+        FlowDirection="{Binding Loc.CurrentFlowDirection}"
+        Width="1360"
+        Height="860"
+        MinWidth="1024"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Primary Navigation Sidebar (automatically mirrors to Right in Arabic RTL and Left in English LTR) -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderBrushTheme}"
+                BorderThickness="0,0,1,0"
+                Padding="16,20">
+            <DockPanel LastChildFill="True">
+                <!-- Brand Header -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,0,22">
+                    <TextBlock Text="{Binding Loc[App.Name]}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}" />
+                    <TextBlock Text="{Binding Loc[App.Subtitle]}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,10" />
+                    <Border Background="{DynamicResource AccentMutedBrush}"
+                            CornerRadius="6"
+                            Padding="8,5"
+                            HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding Loc[App.OfflineBadge]}"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Bottom Quick Actions & Connection Summary -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+                    <Border Background="{DynamicResource BgCardBrush}"
+                            BorderBrush="{DynamicResource BorderBrushTheme}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Loc[Pairing.StatusLabel]}"
+                                       FontSize="11.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding Pairing.ConnectionStateDisplay}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                            Content="{Binding FullScreenButtonText}"
+                            Command="{Binding ToggleFullScreenCommand}"
+                            Margin="0,0,0,8" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{Binding Loc[Nav.SwitchLanguage]}"
+                                Command="{Binding SwitchLanguageCommand}" />
+                        <Button Grid.Column="2"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{Binding Loc[Nav.ToggleTheme]}"
+                                Command="{Binding ToggleThemeCommand}" />
+                    </Grid>
+                </StackPanel>
+
+                <!-- Main Section Navigation -->
+                <StackPanel VerticalAlignment="Top">
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Content="{Binding Loc[Nav.Whiteboard]}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static viewModels:AppSection.Whiteboard}"
+                            Tag="{Binding ActiveSection, Converter={StaticResource ActiveTag}, ConverterParameter=Whiteboard}" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Content="{Binding Loc[Nav.Library]}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static viewModels:AppSection.Library}"
+                            Tag="{Binding ActiveSection, Converter={StaticResource ActiveTag}, ConverterParameter=Library}" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Content="{Binding Loc[Nav.Pairing]}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static viewModels:AppSection.Pairing}"
+                            Tag="{Binding ActiveSection, Converter={StaticResource ActiveTag}, ConverterParameter=Pairing}" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Content="{Binding Loc[Nav.Settings]}"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="{x:Static viewModels:AppSection.Settings}"
+                            Tag="{Binding ActiveSection, Converter={StaticResource ActiveTag}, ConverterParameter=Settings}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Active Workspace Content -->
+        <ContentControl Grid.Column="1"
+                        Content="{Binding CurrentSectionViewModel}" />
+    </Grid>
+</Window>
